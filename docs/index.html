@@ -1,47 +1,23 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore an EdgeEye shop-camera analysis and run it on your own video in Google Colab."><title>EdgeEye · Shop video analysis</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Analyze your own shop video in the browser, or open the full pipeline in Google Colab."><title>EdgeEye · Shop video analysis</title>
 <style>
 :root{color-scheme:dark;--fg:#f3f5f2;--muted:#a3b3ba;--lime:#c1f489;--line:#354349;font:100%/1.6 "Inter",system-ui,sans-serif;color:var(--fg);background:#10191d}
 *{box-sizing:border-box}body{margin:0}main,nav,footer{max-width:66rem;margin:auto;padding:1.35rem clamp(1rem,4vw,3.5rem)}nav,footer,.heading{display:flex;align-items:center;justify-content:space-between;gap:1rem}nav{border-bottom:1px solid var(--line)}nav strong{letter-spacing:.04em}.mark{display:inline-block;width:.85em;height:.85em;border:3px solid var(--lime);border-radius:50%;margin-right:.55em}a{color:var(--lime)}.hero{padding:3.5rem 0 2.4rem;max-width:48rem}h1,h2,p{margin:0 0 .6rem}h1{font-size:clamp(2.6rem,6.8vw,5.2rem);line-height:1.02;letter-spacing:-.055em}h2{font-size:1.65rem;letter-spacing:-.035em}.hero p{font-size:1.15rem;max-width:42rem;color:var(--muted);margin:1.3rem 0}.cta,button{display:inline-block;background:var(--lime);color:#162214;border:0;padding:.65rem 1.1rem;border-radius:.35rem;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}.panel{border:1px solid var(--line);background:#182429;padding:clamp(1rem,3vw,2rem);border-radius:.65rem;margin-bottom:1.25rem}.sub,small{color:var(--muted)}.metrics{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;padding:1rem 0}.metrics b{font:600 2.25rem/1.2 monospace;display:block;color:var(--lime)}details{border-top:1px solid var(--line);padding:.7rem 0}summary{cursor:pointer}details p{margin:.55rem 0;color:var(--muted)}canvas{max-width:100%;height:auto;display:block;cursor:crosshair;margin-top:1rem}canvas[hidden]{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--lime)}button{font-size:.9rem}input{max-width:100%;font:inherit}footer{font-size:.9rem;border-top:1px solid var(--line)}:focus-visible{outline:3px solid white;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}.actions{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:.8rem}.secondary{background:#314147;color:var(--fg)}#frame{width:100%;height:auto}#results img{max-width:24%;height:auto}#results{margin-top:1rem}progress{width:100%;accent-color:var(--lime)}[hidden]{display:none!important}
 </style></head><body>
 <nav><strong><span class="mark"></span>EdgeEye</strong><a href="https://github.com/TaruneshM/Panoptes">GitHub repository</a></nav>
-<main><header class="hero"><h1>What happened<br>at the shelf?</h1><p>Track aisle crossings, time shelf visits, and review what a vision model saw. Run the full analysis on your own MP4 in a free Google Colab session.</p><a class="cta" href="https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/EdgeEye.ipynb">Analyze a clip in Colab</a><p><small>Google sign-in required for analysis. Free compute availability varies.</small></p></header>
-<section class="panel"><h2>Inside a sample run</h2><p class="sub">Supermarket clip 10901926 · 11.4 seconds · Foreground produce display</p>
+<main><header class="hero"><h1>What happened<br>at the shelf?</h1><p>Choose a shop video to count aisle crossings and review shelf visits on your device.</p><div class="actions"><a class="cta" href="#analyzer">Try your clip</a><a href="https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/EdgeEye.ipynb">Full analysis in Colab</a></div></header>
+<section class="panel" id="analyzer"><h2>Analyze your clip</h2><p>Choose an MP4 and check the line and floor zone. Video processing stays on your device. The browser downloads a lightweight person detector on first use. Colab also offers automated item-pickup checks.</p>
+<label>Choose MP4 <input id="clip" type="file" accept="video/mp4,.mp4"></label>
+<video id="video" muted playsinline preload="auto" hidden></video><canvas id="frame" hidden aria-label="Click the camera frame to mark calibration points"></canvas>
+<p id="status" role="status"></p><div class="actions"><button id="run" disabled>Analyze clip</button><button class="secondary" id="reset" hidden>Redraw zones</button><button class="secondary" id="undo" hidden>Undo point</button><button class="secondary" id="stop" hidden>Cancel</button></div>
+<details id="cal" hidden><summary>Calibration coordinates</summary><pre id="coords"></pre></details>
+<progress id="progress" hidden></progress><div id="results" aria-live="polite"></div>
+</section><section class="panel"><h2>Sample from the full Colab pipeline</h2><p class="sub">Supermarket clip 10901926 · 11.4 seconds · Foreground produce display</p>
 <div class="metrics"><div><b>12</b>Aisle crossings</div><div><b>4</b>Shelf visits</div><div><b>1 / 4</b>Model answered yes</div></div>
 <details open><summary>Visit 1 · 1.13 s into clip · Model answered yes</summary><p>The shopper spent 5.8 seconds in the zone. The model cited a white object already in hand. The evidence leaves the pickup uncertain.</p></details>
 <details><summary>Visit 2 · 3.40 s · Model answered no</summary><p>7.97 seconds in the zone. The model saw items in a cart and reported no new pickup.</p></details>
 <details><summary>Visit 3 · 7.40 s · Model answered no</summary><p>3.97 seconds in the zone. The model saw a shopper with a basket and reported no additional item taken.</p></details>
 <details><summary>Visit 4 · 9.20 s · Model answered no</summary><p>2.17 seconds in the zone. The model described items already in a basket.</p></details></section>
-<section class="panel"><h2>Calibrate your camera</h2><p>Choose a clip to mark the counting line and shelf zone on its first frame. This preview runs in your browser. Copy the pixel coordinates into step 3 of the notebook.</p>
-<label>Choose MP4 <input id="clip" type="file" accept="video/mp4,.mp4"></label>
-<video id="video" muted playsinline preload="auto" hidden></video><canvas id="frame" hidden aria-label="Click the camera frame to mark calibration points"></canvas>
-<p id="status" role="status"></p><button id="undo" hidden>Undo last point</button><pre id="coords"></pre>
-</section></main><footer><span>Panoptes / EdgeEye</span><a href="https://github.com/TaruneshM/Panoptes#how-it-works">How the pipeline works</a></footer>
-<script>
-const byId=id=>document.getElementById(id);
-const video=byId('video'), frame=byId('frame'), ctx=frame.getContext('2d');
-let url, points=[];
-function draw() {
-  ctx.drawImage(video,0,0,frame.width,frame.height);
-  [points.slice(0,2),points.slice(2)].forEach((group,index)=>{
-    if (!group.length) return;
-    ctx.strokeStyle=ctx.fillStyle=index?'#c1f489':'#60cffa';ctx.lineWidth=Math.max(2,frame.width/400);
-    ctx.beginPath();group.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
-    if(index && group.length>=3) ctx.closePath();ctx.stroke();
-    group.forEach(([x,y])=>{ctx.beginPath();ctx.arc(x,y,ctx.lineWidth*1.8,0,Math.PI*2);ctx.fill();});
-  });
-  byId('status').textContent=points.length<2?'Click two endpoints across the doorway or aisle.':points.length<5?'Click at least three floor corners around the shelf in perimeter order.':'Coordinates ready. Add more corners or copy both lines into the notebook.';
-  byId('coords').textContent='entrance_points = '+JSON.stringify(points.slice(0,2))+'\nshelf_corners = '+JSON.stringify(points.slice(2));
-  byId('undo').hidden=!points.length;
-}
-byId('clip').onchange=e=>{
-  if(url) URL.revokeObjectURL(url);
-  points=[];frame.hidden=byId('undo').hidden=true;byId('coords').textContent='';byId('status').textContent='';
-  const file=e.target.files[0];if(!file)return;
-  url=URL.createObjectURL(file);video.src=url;
-};
-video.onloadeddata=()=>{frame.width=video.videoWidth;frame.height=video.videoHeight;frame.hidden=false;draw();};
-video.onerror=()=>{byId('status').textContent='This browser could not decode the clip. You can still try it in Colab.';};
-frame.onclick=e=>{const rect=frame.getBoundingClientRect();points.push([Math.min(frame.width-1,Math.floor((e.clientX-rect.left)*frame.width/rect.width)),Math.min(frame.height-1,Math.floor((e.clientY-rect.top)*frame.height/rect.height))]);draw();};
-byId('undo').onclick=()=>{points.pop();draw();};
-</script></body></html>
+</main><footer><span>Panoptes / EdgeEye</span><a href="https://github.com/TaruneshM/Panoptes#how-it-works">How the pipeline works</a></footer>
+<script type="module" src="app.js"></script></body></html>

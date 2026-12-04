@@ -4,7 +4,13 @@
 
 [Quick start](#quick-start) · [Camera calibration](#calibrate-your-camera) · [How it works](#how-it-works) · [Example results](#example-results)
 
-[Public demo and camera calibration](https://taruneshm.github.io/Panoptes/) · [Analyze your clip in Google Colab](https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/EdgeEye.ipynb)
+[Analyze a clip in your browser](https://taruneshm.github.io/Panoptes/) · [Analyze your clip in Google Colab](https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/EdgeEye.ipynb)
+
+## Browser demo
+
+Choose an MP4 on the public site, adjust the counting line and floor zone, then select **Analyze clip**. The site samples four frames per second, detects people with MediaPipe EfficientDet-Lite2, and matches nearby detections by bounding-box overlap. It shows estimated inward crossings, shelf visits lasting at least two seconds, and evidence crops. Download the visit timings as a CSV. Processing runs on the visitor’s device, and the clip stays in the browser.
+
+The Colab notebook and local app use RF-DETR, ByteTrack, and Qwen for the full pipeline, including the automated item-pickup question. The two tracking implementations can produce different counts.
 
 ## Quick start
 
