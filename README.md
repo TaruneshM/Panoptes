@@ -1,4 +1,4 @@
-# Panoptes / EdgeEye
+# Panoptes 
 
 **Analyze fixed-camera shop footage locally.** EdgeEye counts people crossing a line, measures how long they spend in shelf zones, and asks a local vision model what happened during each visit. You can review the answers alongside the original evidence frames.
 
