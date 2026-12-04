@@ -1,1 +1,1 @@
-"""EdgeEye regression tests."""
+"""Panoptes regression tests."""

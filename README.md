@@ -1,10 +1,10 @@
 # Panoptes 
 
-**Analyze fixed-camera shop footage locally.** EdgeEye counts people crossing a line, measures how long they spend in shelf zones, and asks a local vision model what happened during each visit. You can review the answers alongside the original evidence frames.
+**Analyze fixed-camera shop footage locally.** Panoptes counts people crossing a line, measures how long they spend in shelf zones, and asks a local vision model what happened during each visit. You can review the answers alongside the original evidence frames.
 
 [Quick start](#quick-start) · [Camera calibration](#calibrate-your-camera) · [How it works](#how-it-works) · [Example results](#example-results)
 
-[Analyze a clip in your browser](https://taruneshm.github.io/Panoptes/) · [Analyze your clip in Google Colab](https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/EdgeEye.ipynb)
+[Analyze a clip in your browser](https://taruneshm.github.io/Panoptes/) · [Analyze your clip in Google Colab](https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/Panoptes.ipynb)
 
 ## Browser demo
 
@@ -42,7 +42,7 @@ For a checkout that already has Ollama and the model under `.venv/ollama-runtime
 OLLAMA_MODELS="$PWD/.venv/ollama-runtime/models" .venv/ollama-runtime/bin/ollama serve
 ```
 
-Start EdgeEye in another terminal.
+Start Panoptes in another terminal.
 
 ```sh
 .venv/bin/python app.py
@@ -140,4 +140,4 @@ The suite creates a short MP4 and simulates detections and model replies. It che
 
 ## Google Colab
 
-Open the [EdgeEye notebook](https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/EdgeEye.ipynb), sign in, and run the cells in order. Choose a free GPU runtime if available. The notebook starts Ollama, accepts one MP4, previews the camera calibration, runs the project pipeline, and exports a ZIP with the CSV and evidence. Each visitor uses their own temporary runtime. Download the results before disconnecting.
+Open the [Panoptes notebook](https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/Panoptes.ipynb), sign in, and run the cells in order. Choose a free GPU runtime if available. The notebook starts Ollama, accepts one MP4, previews the camera calibration, runs the project pipeline, and exports a ZIP with the CSV and evidence. Each visitor uses their own temporary runtime. Download the results before disconnecting.

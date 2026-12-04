@@ -1,23 +1,40 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Analyze your own shop video in the browser, or open the full pipeline in Google Colab."><title>EdgeEye · Shop video analysis</title>
-<style>
-:root{color-scheme:dark;--fg:#f3f5f2;--muted:#a3b3ba;--lime:#c1f489;--line:#354349;font:100%/1.6 "Inter",system-ui,sans-serif;color:var(--fg);background:#10191d}
-*{box-sizing:border-box}body{margin:0}main,nav,footer{max-width:66rem;margin:auto;padding:1.35rem clamp(1rem,4vw,3.5rem)}nav,footer,.heading{display:flex;align-items:center;justify-content:space-between;gap:1rem}nav{border-bottom:1px solid var(--line)}nav strong{letter-spacing:.04em}.mark{display:inline-block;width:.85em;height:.85em;border:3px solid var(--lime);border-radius:50%;margin-right:.55em}a{color:var(--lime)}.hero{padding:3.5rem 0 2.4rem;max-width:48rem}h1,h2,p{margin:0 0 .6rem}h1{font-size:clamp(2.6rem,6.8vw,5.2rem);line-height:1.02;letter-spacing:-.055em}h2{font-size:1.65rem;letter-spacing:-.035em}.hero p{font-size:1.15rem;max-width:42rem;color:var(--muted);margin:1.3rem 0}.cta,button{display:inline-block;background:var(--lime);color:#162214;border:0;padding:.65rem 1.1rem;border-radius:.35rem;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}.panel{border:1px solid var(--line);background:#182429;padding:clamp(1rem,3vw,2rem);border-radius:.65rem;margin-bottom:1.25rem}.sub,small{color:var(--muted)}.metrics{display:flex;flex-wrap:wrap;gap:1.5rem 3rem;padding:1rem 0}.metrics b{font:600 2.25rem/1.2 monospace;display:block;color:var(--lime)}details{border-top:1px solid var(--line);padding:.7rem 0}summary{cursor:pointer}details p{margin:.55rem 0;color:var(--muted)}canvas{max-width:100%;height:auto;display:block;cursor:crosshair;margin-top:1rem}canvas[hidden]{display:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--lime)}button{font-size:.9rem}input{max-width:100%;font:inherit}footer{font-size:.9rem;border-top:1px solid var(--line)}:focus-visible{outline:3px solid white;outline-offset:3px}
-button:disabled{opacity:.5;cursor:default}.actions{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin-top:.8rem}.secondary{background:#314147;color:var(--fg)}#frame{width:100%;height:auto}#results img{max-width:24%;height:auto}#results{margin-top:1rem}progress{width:100%;accent-color:var(--lime)}[hidden]{display:none!important}
-</style></head><body>
-<nav><strong><span class="mark"></span>EdgeEye</strong><a href="https://github.com/TaruneshM/Panoptes">GitHub repository</a></nav>
-<main><header class="hero"><h1>What happened<br>at the shelf?</h1><p>Choose a shop video to count aisle crossings and review shelf visits on your device.</p><div class="actions"><a class="cta" href="#analyzer">Try your clip</a><a href="https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/EdgeEye.ipynb">Full analysis in Colab</a></div></header>
-<section class="panel" id="analyzer"><h2>Analyze your clip</h2><p>Choose an MP4 and check the line and floor zone. Video processing stays on your device. The browser downloads a lightweight person detector on first use. Colab also offers automated item-pickup checks.</p>
-<label>Choose MP4 <input id="clip" type="file" accept="video/mp4,.mp4"></label>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171915">
+<meta name="description" content="Explore shop footage with Panoptes. Count aisle crossings and review shelf visits directly in your browser.">
+<meta property="og:title" content="Panoptes · Shop camera analysis">
+<meta property="og:description" content="Count crossings, time shelf visits and inspect the frames behind each visit.">
+<meta property="og:image" content="https://taruneshm.github.io/Panoptes/assets/panoptes.jpg">
+<title>Panoptes · Shop camera analysis</title>
+<link rel="icon" href="assets/panoptes.jpg"><link rel="preload" href="assets/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css"></head>
+<body id="top"><a class="skip" href="#analyzer">Skip to clip analyzer</a>
+<header class="mast"><nav class="wrap nav" aria-label="Main navigation">
+<a class="brand" href="#top"><span class="logomark" aria-hidden="true"></span>Panoptes</a>
+<div class="links"><a href="#analyzer">Analyzer</a><a href="#sample">Sample run</a><a class="repo" href="https://github.com/TaruneshM/Panoptes">GitHub</a></div></nav></header>
+<main>
+<section class="hero wrap" aria-labelledby="title">
+<div class="intro"><p class="kicker"><span class="focus-mark" aria-hidden="true"></span> Shop camera analysis</p>
+<h1 id="title">Panoptes</h1><p class="lead">Follow a shopper through the frame. Count crossings, time shelf visits, and see the moments behind each visit.</p>
+<div class="actions"><a class="btn" href="#analyzer">Analyze a clip</a><a class="textlink" href="https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/Panoptes.ipynb">Open in Colab</a></div></div>
+<div class="plate"><img src="assets/orbital-eye.jpg" width="736" height="917" fetchpriority="high" alt="A colossal blue eye hangs beneath a moon as figures drift across a tiled floor."><i class="reticle" aria-hidden="true"></i></div>
+</section>
+<div class="workspace"><section class="wrap analyzer" id="analyzer">
+<div class="section-intro"><p class="kicker">Browser workspace</p><h2>Clip analyzer</h2><p>Choose a fixed-camera MP4. Mark the aisle and shelf floor, then run the detector. Your footage stays on this device.</p></div>
+<div class="console"><label class="field-label" for="clip">Source footage</label>
+<input id="clip" type="file" accept="video/mp4,.mp4">
 <video id="video" muted playsinline preload="auto" hidden></video><canvas id="frame" hidden aria-label="Click the camera frame to mark calibration points"></canvas>
 <p id="status" role="status"></p><div class="actions"><button id="run" disabled>Analyze clip</button><button class="secondary" id="reset" hidden>Redraw zones</button><button class="secondary" id="undo" hidden>Undo point</button><button class="secondary" id="stop" hidden>Cancel</button></div>
 <details id="cal" hidden><summary>Calibration coordinates</summary><pre id="coords"></pre></details>
-<progress id="progress" hidden></progress><div id="results" aria-live="polite"></div>
-</section><section class="panel"><h2>Sample from the full Colab pipeline</h2><p class="sub">Supermarket clip 10901926 · 11.4 seconds · Foreground produce display</p>
-<div class="metrics"><div><b>12</b>Aisle crossings</div><div><b>4</b>Shelf visits</div><div><b>1 / 4</b>Model answered yes</div></div>
-<details open><summary>Visit 1 · 1.13 s into clip · Model answered yes</summary><p>The shopper spent 5.8 seconds in the zone. The model cited a white object already in hand. The evidence leaves the pickup uncertain.</p></details>
+<progress id="progress" aria-label="Clip analysis progress" hidden></progress><div id="results" aria-live="polite"></div>
+<p class="note">First use downloads the person detector. For automated item-pickup checks, use the <a href="https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/Panoptes.ipynb">Colab notebook</a>.</p>
+</div></section></div>
+<section class="wrap sample" id="sample"><div class="sample-head"><div><p class="kicker">Colab sample run</p><h2>At the produce shelf</h2></div><p class="clip-meta">Clip 10901926<br> 11.4 seconds</p></div>
+<div class="metrics"><div><strong>12</strong><span>Aisle crossings</span></div><div><strong>4</strong><span>Shelf visits</span></div><div><strong>1 / 4</strong><span>Model answered yes</span></div></div>
+<div class="visits"><details open><summary>Visit 1 · 1.13 s into clip · Model answered yes</summary><p>The shopper spent 5.8 seconds in the zone. The model cited a white object already in hand. The evidence leaves the pickup uncertain.</p></details>
 <details><summary>Visit 2 · 3.40 s · Model answered no</summary><p>7.97 seconds in the zone. The model saw items in a cart and reported no new pickup.</p></details>
 <details><summary>Visit 3 · 7.40 s · Model answered no</summary><p>3.97 seconds in the zone. The model saw a shopper with a basket and reported no additional item taken.</p></details>
-<details><summary>Visit 4 · 9.20 s · Model answered no</summary><p>2.17 seconds in the zone. The model described items already in a basket.</p></details></section>
-</main><footer><span>Panoptes / EdgeEye</span><a href="https://github.com/TaruneshM/Panoptes#how-it-works">How the pipeline works</a></footer>
+<details><summary>Visit 4 · 9.20 s · Model answered no</summary><p>2.17 seconds in the zone. The model described items already in a basket.</p></details></div></section>
+</main><footer class="wrap"><a class="brand" href="#top"><span class="logomark" aria-hidden="true"></span>Panoptes</a><a href="https://github.com/TaruneshM/Panoptes#how-it-works">How the pipeline works</a></footer>
 <script type="module" src="app.js"></script></body></html>

@@ -1,5 +1,6 @@
 """Local interface for uploading a clip and reviewing visit evidence."""
 import argparse
+from pathlib import Path
 
 import cv2
 import gradio as gr
@@ -51,8 +52,8 @@ def analyse(path):
 
 
 def build_app():
-    with gr.Blocks(title="EdgeEye · Shelf visits", analytics_enabled=False) as page:
-        gr.Markdown("# EdgeEye\nUpload a fixed-camera shop clip to count entrances and review shelf visits.")
+    with gr.Blocks(title="Panoptes · Shelf visits", analytics_enabled=False) as page:
+        gr.Markdown("# Panoptes\nUpload a fixed-camera shop clip to count entrances and review shelf visits.")
         with gr.Row():
             video = gr.File(label="Shop clip", file_types=[".mp4"], type="filepath")
             overlay = gr.Image(label="Camera zones", interactive=False)
@@ -71,4 +72,4 @@ def build_app():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--share", action="store_true", help="Create a public Gradio link (e.g. for Colab)")
-    build_app().launch(share=parser.parse_args().share)
+    build_app().launch(share=parser.parse_args().share, favicon_path=str(Path(__file__).parent / "docs/assets/panoptes.jpg"))

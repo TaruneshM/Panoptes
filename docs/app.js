@@ -86,7 +86,7 @@ function renderResults({visits,crossings}) {
     rows.push([i+1,visit.id,visit.start.toFixed(2),visit.seconds.toFixed(2)].join(','));
   });
   csvUrl=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/csv'}));
-  const link=document.createElement('a');link.href=csvUrl;link.download='edgeeye-visits.csv';link.textContent='Download visit CSV';results.append(link);
+  const link=document.createElement('a');link.href=csvUrl;link.download='panoptes-visits.csv';link.textContent='Download visit CSV';results.append(link);
 }
 el('run').onclick=async()=>{
   if(controller||!valid())return;
