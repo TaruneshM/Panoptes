@@ -4,6 +4,8 @@
 
 [Quick start](#quick-start) · [Camera calibration](#calibrate-your-camera) · [How it works](#how-it-works) · [Example results](#example-results)
 
+[Public demo and camera calibration](https://taruneshm.github.io/Panoptes/) · [Analyze your clip in Google Colab](https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/EdgeEye.ipynb)
+
 ## Quick start
 
 Use Python 3.11 or 3.12. Activate the Python environment you already use for machine learning. From the repository directory, install the project requirements if your environment needs them.
@@ -132,6 +134,4 @@ The suite creates a short MP4 and simulates detections and model replies. It che
 
 ## Google Colab
 
-Select a GPU runtime, upload the project files into one directory, and use `%cd` to enter it. Install dependencies with `%pip install -r requirements.txt`. Install Ollama in the runtime using its Linux installer, start it with `subprocess.Popen(["ollama", "serve"])`, and run `!ollama pull qwen3.5:4b`.
-
-Use `!python run.py /content/shop.mp4` for the CLI or `!python app.py --share` to create a public browser link. Colab processes uploaded footage in its runtime. Copy completed runs to persistent storage before disconnecting.
+Open the [EdgeEye notebook](https://colab.research.google.com/github/TaruneshM/Panoptes/blob/main/EdgeEye.ipynb), sign in, and run the cells in order. Choose a free GPU runtime if available. The notebook starts Ollama, accepts one MP4, previews the camera calibration, runs the project pipeline, and exports a ZIP with the CSV and evidence. Each visitor uses their own temporary runtime. Download the results before disconnecting.
